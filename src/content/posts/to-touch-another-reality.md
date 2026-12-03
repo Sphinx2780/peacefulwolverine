@@ -5,7 +5,7 @@ pubDatetime: 2026-12-02T16:00:00-06:00
 tags:
   - short-stories
 featured: false
-draft: true
+draft: false
 ---
 
 She sits in lotus position, spine straight (save for the necessary, healthy lumbar arch). Her chin is tucked slightly, not excessively — as though holding a delicate balloon at the curve where throat becomes chest. A soap bubble balloon, ready to implode at an incautious touch.
