@@ -1,0 +1,36 @@
+---
+import { getEntry, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const book = await getEntry("pages", "books");
+
+if (!book) {
+  throw new Error(
+    "Missing content entry: `books.md` or `books.mdx` in `src/content/pages/`"
+  );
+}
+
+const { Content } = await render(book);
+---
+
+<Layout
+  title={`${book.data.title} | ${config.site.title}`}
+  description={book.data.description}
+  ogImage={book.data.ogImage}
+  canonicalURL={book.data.canonicalURL}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={book.data.title} class="app-prose">
+    <Content />
+  </Main>
+
+  <Footer />
+</Layout>
