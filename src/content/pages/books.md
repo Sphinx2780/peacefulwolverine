@@ -17,7 +17,7 @@ These stories contain cruelty, some of it done to children, and some of it shown
 
 ### Where to get it
 
-- **Kobo:** $5.99 CAD. [Buy it on Kobo](KOBO-LINK-HERE)
+- **Kobo:** Coming shortly.
 - **From me:** $5.99 CAD. You get an EPUB file with no copy protection. It opens on a Kobo, a Kindle, a phone, or a computer. <a href="https://payhip.com/b/FnjfD" class="payhip-buy-button" data-theme="none" data-product="FnjfD">Buy it here</a>
 
 ### Try one first
@@ -27,5 +27,3 @@ These stories contain cruelty, some of it done to children, and some of it shown
 Cover art by Gabriele Angelo Liuzzi.
 
 <script type="text/javascript" src="https://payhip.com/payhip.js"></script>
-
-<!-- Page drafted by Claude, 2026-12-02, approved by Gordon the same day. The synopsis and the warning paragraph are Gordon's own text. -->
