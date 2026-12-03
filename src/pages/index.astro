@@ -58,6 +58,12 @@ const homePath = getRelativeLocaleUrl(locale, "");
         Wolverine and the Badger. No schedule and no single subject, which is
         rather the point. Have a look around.
       </p>
+      <a
+        href={getRelativeLocaleUrl(locale, "books")}
+        class="bg-accent text-background mt-6 inline-block rounded-md px-6 py-3 text-lg font-semibold hover:opacity-85"
+      >
+        My book is out: “No one will suffer”
+      </a>
       {
         socials.length > 0 && (
           <div class="mt-4 flex max-sm:flex-col sm:items-center">
