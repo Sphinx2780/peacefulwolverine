@@ -4,8 +4,8 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://peacefulwolverine.com/",
     title: "Peaceful Wolverine",
-    description: "The personal blog of writer Gordon Edgar — daily writing, short stories, and assorted ideas.",
-    author: "Gordon Edgar",
+    description: "The personal blog of writer Gordon A. Edgar — daily writing, short stories, and assorted ideas.",
+    author: "Gordon A. Edgar",
     profile: "https://peacefulwolverine.com/",
     ogImage: "default-og.jpg",
     lang: "en",
