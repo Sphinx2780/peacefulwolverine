@@ -16,6 +16,20 @@ if (!about) {
 }
 
 const { Content } = await render(about);
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    "@id": "https://peacefulwolverine.com/about/#person",
+    name: "Gordon A. Edgar",
+    alternateName: "Gordon Edgar",
+    url: "https://peacefulwolverine.com/about/",
+    description:
+      "Canadian writer of horror and science fiction. Author of “No one will suffer”.",
+  },
+};
 ---
 
 <Layout
@@ -24,6 +38,12 @@ const { Content } = await render(about);
   ogImage={about.data.ogImage}
   canonicalURL={about.data.canonicalURL}
 >
+  <script
+    type="application/ld+json"
+    slot="head"
+    set:html={JSON.stringify(personLd)}
+  />
+
   <Header />
 
   <Breadcrumb />

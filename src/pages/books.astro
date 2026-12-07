@@ -16,6 +16,43 @@ if (!book) {
 }
 
 const { Content } = await render(book);
+
+const bookLd = {
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://peacefulwolverine.com/books/#no-one-will-suffer",
+  name: "“No one will suffer”",
+  alternativeHeadline:
+    "Eleven stories, short and long, about being made small",
+  author: {
+    "@type": "Person",
+    "@id": "https://peacefulwolverine.com/about/#person",
+    name: "Gordon A. Edgar",
+  },
+  isbn: "9781065997306",
+  bookFormat: "https://schema.org/EBook",
+  inLanguage: "en-CA",
+  datePublished: "2026-12-01",
+  genre: ["Horror", "Science fiction", "Short stories"],
+  image: "https://peacefulwolverine.com/no-one-will-suffer-cover.jpg",
+  url: "https://peacefulwolverine.com/books/",
+  offers: [
+    {
+      "@type": "Offer",
+      url: "https://www.kobo.com/ca/en/ebook/no-one-will-suffer",
+      price: "5.99",
+      priceCurrency: "CAD",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      url: "https://payhip.com/b/FnjfD",
+      price: "5.99",
+      priceCurrency: "CAD",
+      availability: "https://schema.org/InStock",
+    },
+  ],
+};
 ---
 
 <Layout
@@ -24,6 +61,12 @@ const { Content } = await render(book);
   ogImage={book.data.ogImage}
   canonicalURL={book.data.canonicalURL}
 >
+  <script
+    type="application/ld+json"
+    slot="head"
+    set:html={JSON.stringify(bookLd)}
+  />
+
   <Header />
 
   <Breadcrumb />
