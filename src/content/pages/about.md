@@ -1,9 +1,9 @@
 ---
 title: "About"
-description: "The personal writing page of Gordon Edgar/peacefulwolverine."
+description: "The personal writing page of Gordon A. Edgar/peacefulwolverine."
 ---
 
-I'm Gordon Edgar, and this is where I write for myself.
+I'm Gordon A. Edgar, and this is where I write for myself.
 
 I am a journalist, a blogger, an essayist, a podcaster, and PeacefulWolverine — which is either a gamertag escaped into the wild or an accurate description of my temperament, depending on the day. The name stuck, and so did the animal: Wolverines are small, solitary, stubborn northern creatures that punch well above their weight. I'll let you decide how much of that is autobiography.
 

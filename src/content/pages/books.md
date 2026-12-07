@@ -1,6 +1,6 @@
 ---
 title: "Books"
-description: "Books by Gordon Edgar. The first is “No one will suffer”: Eleven stories, short and long, about being made small."
+description: "Books by Gordon A. Edgar. The first is “No one will suffer”: Eleven stories, short and long, about being made small."
 ---
 
 ## “No one will suffer”
