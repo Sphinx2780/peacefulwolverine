@@ -3,7 +3,7 @@ title: The smell of a city
 description: A turtle at the bottom of a backcountry outhouse in Kejimkujik, a dog park in Moose Jaw, and what the wind brings in on certain days.
 pubDatetime: 2026-12-09T15:00:00-06:00
 tags:
-  - reflections
+  - daily-thoughts
   - saskatchewan
 featured: false
 draft: false
