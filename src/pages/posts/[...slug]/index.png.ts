@@ -25,6 +25,7 @@ const FORM_LABELS: Record<string, string> = {
   "short-stories": "SHORT STORY",
   "daily-thoughts": "DAILY THOUGHT",
   poetry: "POEM",
+  "local-news": "LOCAL NEWS",
 };
 
 const SERIF_FILE = "src/assets/fonts/SourceSerif4-Bold.ttf";
