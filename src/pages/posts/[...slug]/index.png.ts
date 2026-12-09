@@ -1,11 +1,41 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { fontData, experimental_getFontFileURL } from "astro:assets";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import satori from "satori";
 import sharp from "sharp";
 import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import { getPostSlug } from "@/utils/getPostPaths";
 import config from "@/config";
+
+// Link preview card for posts with no ogImage of their own.
+// The description leads; the title, form label, and byline support it.
+
+const COLOURS = {
+  ground: "#1a201b",
+  text: "#ece7da",
+  title: "#cd7a57",
+  quiet: "#9da89a",
+};
+
+// The first matching tag decides the label. No match, no label.
+const FORM_LABELS: Record<string, string> = {
+  reflections: "REFLECTION",
+  "short-stories": "SHORT STORY",
+  "daily-thoughts": "DAILY THOUGHT",
+  poetry: "POEM",
+};
+
+const SERIF_FILE = "src/assets/fonts/SourceSerif4-Bold.ttf";
+const BADGE_FILE = "public/wolverine-badge.png";
+
+function sizeFor(length: number, steps: [number, number][], smallest: number) {
+  for (const [limit, size] of steps) {
+    if (length <= limit) return size;
+  }
+  return smallest;
+}
 
 export async function getStaticPaths() {
   if (!config.features.dynamicOgImage) {
@@ -35,133 +65,151 @@ export const GET: APIRoute = async ({ props, url }) => {
     throw new Error("Cannot find the font path.");
   }
 
-  const [regularData, boldData] = await Promise.all([
+  const [regularData, boldData, serifData, badgeData] = await Promise.all([
     fetch(experimental_getFontFileURL(regularFontPath, url)).then(res =>
       res.arrayBuffer()
     ),
     fetch(experimental_getFontFileURL(boldFontPath, url)).then(res =>
       res.arrayBuffer()
     ),
+    readFile(path.join(process.cwd(), SERIF_FILE)),
+    readFile(path.join(process.cwd(), BADGE_FILE)),
   ]);
+
+  const badgeSrc = `data:image/png;base64,${badgeData.toString("base64")}`;
+
+  const title: string = props.data.title;
+  const description: string = props.data.description;
+  const tags: string[] = props.data.tags ?? [];
+  const formTag = tags.find(tag => tag in FORM_LABELS);
+  const label = formTag ? FORM_LABELS[formTag] : undefined;
+
+  const titleSize = sizeFor(
+    title.length,
+    [
+      [34, 44],
+      [70, 38],
+    ],
+    32
+  );
+  const descriptionSize = sizeFor(
+    description.length,
+    [
+      [150, 50],
+      [190, 44],
+      [240, 40],
+      [300, 36],
+    ],
+    32
+  );
 
   const svg = await satori(
     {
       type: "div",
       props: {
         style: {
-          background: "#fefbfb",
+          background: COLOURS.ground,
+          color: COLOURS.text,
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "64px",
+          fontFamily: "Google Sans Code",
         },
         children: [
           {
             type: "div",
             props: {
-              style: {
-                position: "absolute",
-                top: "-1px",
-                right: "-1px",
-                border: "4px solid #000",
-                background: "#ecebeb",
-                opacity: "0.9",
-                borderRadius: "4px",
-                display: "flex",
-                justifyContent: "center",
-                margin: "2.5rem",
-                width: "88%",
-                height: "80%",
-              },
+              style: { display: "flex", flexDirection: "column" },
+              children: [
+                label
+                  ? {
+                      type: "div",
+                      props: {
+                        style: {
+                          fontSize: 26,
+                          fontWeight: 700,
+                          letterSpacing: 5,
+                          color: COLOURS.quiet,
+                          marginBottom: 8,
+                        },
+                        children: label,
+                      },
+                    }
+                  : null,
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontFamily: "Source Serif 4",
+                      fontSize: titleSize,
+                      fontWeight: 700,
+                      lineHeight: 1.15,
+                      color: COLOURS.title,
+                      maxHeight: titleSize * 1.15 * 2,
+                      overflow: "hidden",
+                    },
+                    children: title,
+                  },
+                },
+              ],
             },
           },
           {
             type: "div",
             props: {
               style: {
-                border: "4px solid #000",
-                background: "#fefbfb",
-                borderRadius: "4px",
+                fontFamily: "Source Serif 4",
+                fontSize: descriptionSize,
+                fontWeight: 700,
+                lineHeight: 1.24,
+                maxHeight: descriptionSize * 1.24 * 5,
+                overflow: "hidden",
+              },
+              children: description,
+            },
+          },
+          {
+            type: "div",
+            props: {
+              style: {
                 display: "flex",
-                justifyContent: "center",
-                margin: "2rem",
-                width: "88%",
-                height: "80%",
+                alignItems: "center",
+                justifyContent: "space-between",
+                fontSize: 28,
               },
-              children: {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    margin: "20px",
-                    width: "90%",
-                    height: "90%",
+              children: [
+                {
+                  type: "div",
+                  props: {
+                    style: { display: "flex", alignItems: "center" },
+                    children: [
+                      {
+                        type: "img",
+                        props: {
+                          src: badgeSrc,
+                          width: 76,
+                          height: 76,
+                          style: { marginRight: 20 },
+                        },
+                      },
+                      {
+                        type: "span",
+                        props: { children: props.data.author },
+                      },
+                    ],
                   },
-                  children: [
-                    {
-                      type: "p",
-                      props: {
-                        style: {
-                          fontSize: 72,
-                          fontWeight: "bold",
-                          maxHeight: "84%",
-                          overflow: "hidden",
-                        },
-                        children: props.data.title,
-                      },
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          justifyContent: "space-between",
-                          width: "100%",
-                          marginBottom: "8px",
-                          fontSize: 28,
-                        },
-                        children: [
-                          {
-                            type: "span",
-                            props: {
-                              children: [
-                                "by ",
-                                {
-                                  type: "span",
-                                  props: {
-                                    style: { color: "transparent" },
-                                    children: '"',
-                                  },
-                                },
-                                {
-                                  type: "span",
-                                  props: {
-                                    style: {
-                                      overflow: "hidden",
-                                      fontWeight: "bold",
-                                    },
-                                    children: props.data.author,
-                                  },
-                                },
-                              ],
-                            },
-                          },
-                          {
-                            type: "span",
-                            props: {
-                              style: { overflow: "hidden", fontWeight: "bold" },
-                              children: config.site.title,
-                            },
-                          },
-                        ],
-                      },
-                    },
-                  ],
                 },
-              },
+                {
+                  type: "span",
+                  props: {
+                    style: { color: COLOURS.quiet },
+                    children: new URL(config.site.url).hostname,
+                  },
+                },
+              ],
             },
           },
         ],
@@ -181,6 +229,12 @@ export const GET: APIRoute = async ({ props, url }) => {
         {
           name: "Google Sans Code",
           data: boldData,
+          weight: 700,
+          style: "normal",
+        },
+        {
+          name: "Source Serif 4",
+          data: serifData,
           weight: 700,
           style: "normal",
         },
