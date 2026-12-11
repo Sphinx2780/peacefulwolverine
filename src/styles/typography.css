@@ -5,6 +5,22 @@
   .app-prose {
     @apply prose;
 
+    /* Reading text in serif; headings, tables, and code stay monospace */
+    font-family: var(--font-source-serif-4), Georgia, serif;
+    font-size: 1.125rem;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    th,
+    code,
+    pre {
+      font-family: var(--font-app), monospace;
+    }
+
     h1,
     h2,
     h3,
