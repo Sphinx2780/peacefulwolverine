@@ -6,7 +6,7 @@ tags:
   - reflections
   - consciousness
   - mental-health
-featured: false
+featured: true
 draft: false
 ---
 "My anxiety won't let me."
