@@ -20,6 +20,7 @@ These stories contain cruelty, some of it done to children, and some of it shown
 ### Where to get it
 
 - **Kobo:** $5.99 CAD. **[Buy it on Kobo](https://www.kobo.com/ca/en/ebook/no-one-will-suffer)**
+- **Kindle:** $5.99 CAD. **[Buy it on Amazon](https://www.amazon.ca/dp/B0HVFXMMN9)**
 - **From me:** $5.99 CAD. You get an EPUB file with no copy protection. It opens on a Kobo, a Kindle, a phone, or a computer. <strong><a href="https://payhip.com/b/FnjfD" class="payhip-buy-button" data-theme="none" data-product="FnjfD">Buy it here</a></strong>
 
 ### Try one first
