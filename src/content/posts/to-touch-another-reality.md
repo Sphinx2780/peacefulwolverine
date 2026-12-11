@@ -4,7 +4,7 @@ description: "The third story in “No one will suffer”, free to read."
 pubDatetime: 2026-12-02T16:00:00-06:00
 tags:
   - short-stories
-featured: false
+featured: true
 draft: false
 ---
 
