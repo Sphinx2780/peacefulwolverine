@@ -5,7 +5,7 @@ pubDatetime: 2026-07-22T00:01:00-06:00
 tags:
   - short-stories
   - fantasy
-featured: false
+featured: true
 draft: false
 ---
 
