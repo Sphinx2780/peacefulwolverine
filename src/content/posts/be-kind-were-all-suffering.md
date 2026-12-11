@@ -5,7 +5,7 @@ pubDatetime: 2026-06-30T22:30:00-06:00
 tags:
   - reflections
   - consciousness
-featured: false
+featured: true
 draft: false
 ---
 Someone, somewhere, having at least a passing moment of wisdom — I won't call them permanently wise without more evidence — came up with this:
