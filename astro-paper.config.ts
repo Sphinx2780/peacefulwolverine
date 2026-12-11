@@ -30,5 +30,8 @@ export default defineAstroPaperConfig({
   socials: [
     { name: "mail", url: "mailto:gordon@peacefulwolverine.com" },
   ],
-  shareLinks: [],
+  shareLinks: [
+    { name: "facebook", url: "https://www.facebook.com/sharer.php?u=" },
+    { name: "mail", url: "mailto:?subject=From%20Peaceful%20Wolverine&body=" },
+  ],
 });
