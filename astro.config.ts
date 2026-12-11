@@ -68,6 +68,14 @@ export default defineConfig({
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
     },
+    {
+      name: "Source Serif 4",
+      cssVariable: "--font-source-serif-4",
+      provider: fontProviders.google(),
+      fallbacks: ["Georgia", "serif"],
+      weights: [400, 700],
+      styles: ["normal", "italic"],
+    },
   ],
   env: {
     schema: {
