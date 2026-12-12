@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Socials from "./Socials.astro";
 import { useTranslations } from "@/i18n";
+import config from "@/config";
 
 type Props = {
   noMarginTop?: boolean;
@@ -22,9 +23,32 @@ const currentYear = new Date().getFullYear();
   >
     <Socials />
     <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>{t.footer.copyright} &#169; {currentYear}</span>
+      <span>&#169; {currentYear} {config.site.author}</span>
       <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
       <span>{t.footer.allRightsReserved}</span>
     </div>
   </div>
+  <nav
+    aria-label="Footer"
+    class="flex flex-wrap justify-center gap-x-6 gap-y-2 pb-6 sm:justify-start"
+  >
+    <a
+      href="/books/"
+      class="hover:text-accent underline-offset-4 hover:underline">Books</a
+    >
+    <a
+      href="/rss.xml"
+      class="hover:text-accent underline-offset-4 hover:underline">RSS</a
+    >
+    <a
+      href="https://www.bookbub.com/authors/gordon-a-edgar"
+      class="hover:text-accent underline-offset-4 hover:underline"
+      rel="me noopener">BookBub</a
+    >
+    <a
+      href="https://www.amazon.ca/dp/B0HVFXMMN9"
+      class="hover:text-accent underline-offset-4 hover:underline"
+      rel="noopener">Amazon</a
+    >
+  </nav>
 </footer>
